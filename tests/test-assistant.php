@@ -12,17 +12,22 @@
 </head>
 
 <body>
+     <div class="assistant-search">
 
-<input
-type="text"
-id="msg"
-placeholder="Ask anything">
+    <input
+        id="msg"
+        type="text"
+        placeholder="Ask anything...">
 
-<button id="send">
+    <button id="send">
 
-Send
+        Send
 
-</button>
+    </button>
+
+</div>
+
+<div id="autocomplete-box"></div>
 
 <hr>
 
@@ -67,6 +72,8 @@ $("#send").click(function(){
     });
 
 });
+console.log("assistant.js loaded");
+console.log($("#msg").length);
 </script>
 
 </body>

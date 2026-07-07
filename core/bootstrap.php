@@ -10,6 +10,7 @@ require_once BASE_PATH."/engine/cards.php";
 require_once BASE_PATH."/engine/responsebuilder.php";
 require_once BASE_PATH."/engine/searchhelper.php";
 require_once BASE_PATH."/engine/search-engine.php";
+require_once BASE_PATH."/engine/autocomplete.php";
 require_once BASE_PATH."/engine/texthelper.php";
 
 require_once BASE_PATH."/parsers/intents.php";
