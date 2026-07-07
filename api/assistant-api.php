@@ -117,18 +117,31 @@ $intent = Intents::detect($question);
 
 if($intent=="payment"){
 
+   $results = SearchEngine::searchAssistantType("payment");
+
     $reply = Cards::payment();
 
-    //Logger::chat($question,$reply,"payment");
+    foreach($results as $row){
+
+        $reply .=Cards::articleMini(
+
+    $row["title"],
+    $row["slug"],
+    $row["page_url"] ?? ""
+
+);
+
+    }
 
     echo json_encode([
+
         "reply"=>$reply
+
     ]);
 
     exit;
 
 }
-
 if($intent=="tutor"){
 
     $reply = Cards::tutor();
@@ -157,18 +170,108 @@ if($intent=="contact"){
 
 }
 
+if($intent=="quiz"){
+
+   $results = SearchEngine::searchAssistantType("quiz");
+
+    $reply = Cards::quiz();
+
+    foreach($results as $row){
+
+        $reply .= Cards::articleMini(
+
+    $row["title"],
+    $row["slug"],
+    $row["page_url"] ?? ""
+
+);
+
+    }
+
+    echo json_encode([
+
+        "reply"=>$reply
+
+    ]);
+
+    exit;
+
+}
+$assistantMap=[
+
+"payment"=>[
+"type"=>"payment",
+"card"=>"payment"
+],
+
+"quiz"=>[
+"type"=>"quiz",
+"card"=>"quiz"
+],
+
+"tutor"=>[
+"type"=>"tutor",
+"card"=>"tutor"
+],
+
+"contact"=>[
+"type"=>"contact",
+"card"=>"contact"
+]
+
+];
+
+if(isset($assistantMap[$intent])){
+
+    $config=$assistantMap[$intent];
+
+    $results=SearchEngine::searchAssistantType(
+
+        $config["type"]
+
+    );
+
+    $reply=Cards::{$config["card"]}();
+
+    foreach($results as $row){
+
+        $reply.=Cards::articleMini(
+
+            $row["title"],
+            $row["slug"],
+            $row["page_url"] ?? ""
+
+        );
+
+    }
+
+    echo json_encode([
+
+        "reply"=>$reply
+
+    ]);
+
+    exit;
+
+}
 /* ---------- Search ---------- */
 
-$result = SearchEngine::search($question);
+$query = QueryParser::parse($question);
+
+
+$text = strtolower($question);
+
+$result = SearchEngine::search($query);
 
 if(!empty($result)){
 
-    $reply = Cards::article(
+    $reply =Cards::article(
 
-$result["title"],
-$result["answer"],
-$result["slug"],
-$result["image"]
+    $result["title"],
+    $result["answer"],
+    $result["slug"],
+    $result["image"],
+    $result["page_url"] ?? ""
 
 );
 

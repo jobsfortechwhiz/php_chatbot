@@ -1,28 +1,40 @@
 <?php
 
-require_once "../core/database.php";
-require_once "searchhelper.php";
-require_once "texthelper.php";
-require_once "../parsers/synonyms.php";
-require_once "../parsers/stopwords.php";
+require_once __DIR__ . "/../core/database.php";
+require_once __DIR__."/searchhelper.php";
+require_once __DIR__."/texthelper.php";
+require_once dirname(__DIR__)."/parsers/synonyms.php";
+require_once dirname(__DIR__)."/parsers/stopwords.php"; 
 
 class SearchEngine{
 
-    public static function search($question){
+   public static function search($query){
 
         global $conn;
 
-        $question = Synonyms::normalize($question);
-        $question = StopWords::remove($question);
-        $question = strtolower(trim($question));
+       $words = $query["keywords"];
 
-        $words = preg_split('/\s+/', $question);
+$question = implode(" ", $words);
 
+$exclude = $query["exclude"];
+
+$strict = $query["strict"];
         $results = [];
 
-        self::searchTable("blogs",$words,$question,$results);
-        self::searchTable("pages",$words,$question,$results);
-
+       self::searchTable(
+    "blogs",
+    $words,
+    $question,
+    $exclude,
+    $results
+);
+      self::searchTable(
+    "pages",
+    $words,
+    $question,
+    $exclude,
+    $results
+);
         if(empty($results)){
             return [];
         }
@@ -68,7 +80,7 @@ TextHelper::firstImage(
 
     }
 
-    private static function searchTable($table,$words,$question,&$results){
+    private static function searchTable($table,$words,$question, $exclude,&$results){
 
         global $conn;
 
@@ -77,7 +89,7 @@ TextHelper::firstImage(
         while($row = $query->fetch_assoc()){
 
             $score = 0;
-
+        $matchedWords = 0;
             foreach($words as $word){
 
                 $word = trim($word);
@@ -85,27 +97,30 @@ TextHelper::firstImage(
                 if(strlen($word)<2){
                     continue;
                 }
-
+                    $matched = false;
                 if(stripos($row["title"],$word)!==false){
                     $score += 120;
+                     $matched = true;
                 }
 
                 if(isset($row["labels"]) && stripos($row["labels"],$word)!==false){
-                    $score += 80;
+                    $score += 80; $matched = true;
                 }
 
                 if(stripos($row["keywords"],$word)!==false){
-                    $score += 70;
+                    $score += 70; $matched = true;
                 }
 
                 if(isset($row["summary"]) && stripos($row["summary"],$word)!==false){
-                    $score += 50;
+                    $score += 50; $matched = true;
                 }
 
                 if(stripos($row["search_content"],$word)!==false){
-                    $score += 20;
+                    $score += 20; $matched = true;
                 }
-
+                    if($matched){
+                     $matchedWords++;
+                        }
             }
 
             if(stripos(strtolower($row["title"]),$question)!==false){
@@ -119,8 +134,36 @@ TextHelper::firstImage(
             if($table=="blogs"){
                 $score += 10;
             }
+         
+            $slug = strtolower($row["slug"] ?? "");
 
-            if($score>=150){
+           if(!empty($exclude)){
+
+    $text = strtolower(
+
+        $row["title"]." ".
+        ($row["labels"] ?? "")." ".
+        ($row["keywords"] ?? "")." ".
+        $row["search_content"]
+
+    );
+foreach($exclude as $bad){
+
+    if(
+        stripos($text, strtolower($bad)) !== false
+    ){
+
+        continue 2;
+
+    }
+
+}
+
+}
+if(count($words)>=2 && $matchedWords<2){
+    continue;
+}
+if($score>=150){
 
     $row["score"] = $score;
     $row["type"] = $table;
@@ -128,8 +171,37 @@ TextHelper::firstImage(
     $results[] = $row;
 
 }
+            
         }
 
     }
+ public static function searchAssistantType($type){
+
+    global $conn;
+
+    $results = [];
+
+    foreach(["blogs","pages"] as $table){
+
+       $query=$conn->query(
+
+            "SELECT * FROM $table
+             WHERE assistant_type='".$conn->real_escape_string($type)."'"
+
+        );
+
+        while($row = $query->fetch_assoc()){
+
+            $row["type"] = $table;
+
+            $results[] = $row;
+
+        }
+
+    }
+
+    return $results;
+
+}   
 
 }

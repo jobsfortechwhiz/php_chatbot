@@ -1,14 +1,18 @@
 <?php
 
-require_once "database.php";
+define("BASE_PATH", dirname(__DIR__));
+require_once __DIR__ . "/database.php";
+//require_once BASE_PATH."/core/config.php";
+//require_once BASE_PATH."/core/constants.php";
 
-require_once "../engine/logger.php";
-require_once "../engine/cards.php";
-require_once "../engine/responsebuilder.php";
-require_once "../engine/searchhelper.php";
-require_once "../engine/search-engine.php";
-require_once "../engine/texthelper.php";
+require_once BASE_PATH."/engine/logger.php";
+require_once BASE_PATH."/engine/cards.php";
+require_once BASE_PATH."/engine/responsebuilder.php";
+require_once BASE_PATH."/engine/searchhelper.php";
+require_once BASE_PATH."/engine/search-engine.php";
+require_once BASE_PATH."/engine/texthelper.php";
 
-require_once "../parsers/intents.php";
-require_once "../parsers/stopwords.php";
-require_once "../parsers/synonyms.php";
+require_once BASE_PATH."/parsers/intents.php";
+require_once BASE_PATH."/parsers/queryparser.php";
+require_once BASE_PATH."/parsers/stopwords.php";
+require_once BASE_PATH."/parsers/synonyms.php";

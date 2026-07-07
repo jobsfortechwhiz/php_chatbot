@@ -4,9 +4,13 @@ ini_set('display_errors', 1);
 class Cards{
 private const SUPPORT_EMAIL = "Techchi181@gmail.com";
   
-  public static function article($title,$summary,$slug,$image){
+  public static function article($title,$summary,$slug,$image,$pageUrl=""){
 
+   if($pageUrl!=""){
+    $url = $pageUrl;
+}else{
     $url = "https://jobsfortechwhiz.github.io/post.html?slug=".$slug;
+}
 
     return "
 
@@ -66,10 +70,23 @@ Read Full Article →
 
 }
     
-public static function articleMini($title,$slug){
+public static function articleMini($title,$slug,$pageUrl=""){
 
-$url="https://jobsfortechwhiz.github.io/post.html?slug=".$slug;
+ if($pageUrl=="QUIZ_DYNAMIC"){
 
+    $url="https://jobsfortechwhiz.github.io/quiz.html?url=".urlencode($title);
+
+}
+elseif($pageUrl!=""){
+
+    $url=$pageUrl;
+
+}
+else{
+
+    $url="https://jobsfortechwhiz.github.io/post.html?slug=".$slug;
+
+}
 return "
 
 <div class='related-item'>
@@ -270,5 +287,49 @@ Contact Support
 ";
 
 }
+   
+    public static function quiz(){
+
+return "
+
+<div class='chat-card quiz'>
+
+<div class='chat-card-title'>
+
+📝 Tech Quizzes
+
+</div>
+
+<div class='chat-card-body'>
+
+Practice MCQs, objective questions and technical quizzes.
+
+</div>
+
+</div>
+
+";
+
+}
     
+    private static function buildUrl($row){
+
+    // Quiz landing page
+    if(($row["category"] ?? "")=="quiz"){
+
+        return "https://jobsfortechwhiz.github.io/quiz_page.html?slug=".$row["slug"];
+
+    }
+
+    // Normal page
+    if($row["type"]=="pages"){
+
+        return "https://jobsfortechwhiz.github.io/page.html?slug=".$row["slug"];
+
+    }
+
+    // Normal blog
+    return "https://jobsfortechwhiz.github.io/post.html?slug=".$row["slug"];
+
+}
 }

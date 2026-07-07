@@ -1,5 +1,5 @@
 <?php
-require_once "cards.php";
+require_once __DIR__ . "/cards.php";
 
 class ResponseBuilder{
 public static function greeting(){

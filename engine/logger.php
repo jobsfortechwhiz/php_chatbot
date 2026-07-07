@@ -1,6 +1,6 @@
 <?php
 
-require_once "../core/database.php";
+require_once dirname(__DIR__) . "/core/database.php";
 
 class Logger{
 

@@ -5,6 +5,31 @@ class Intents{
     public static function detect($question){
 
         $question = strtolower($question);
+        
+        $quiz = [
+
+"quiz",
+"quizzes",
+"quizlet",
+"mcq",
+"mcqs",
+"objective",
+"objective questions",
+"test",
+"tests",
+"practice test",
+"mock test"
+
+];
+        foreach($quiz as $word){
+
+    if(stripos($question,$word)!==false){
+
+        return "quiz";
+
+    }
+
+}
 
         $intents = [
 
