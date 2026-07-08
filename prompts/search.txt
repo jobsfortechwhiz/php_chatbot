@@ -1,0 +1,11 @@
+Answer the user's question using the supplied website content.
+
+If the answer is incomplete, clearly mention that.
+
+Question
+
+{QUESTION}
+
+Website Content
+
+{CONTENT}

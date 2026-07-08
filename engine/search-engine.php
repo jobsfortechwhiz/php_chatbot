@@ -51,10 +51,45 @@ $strict = $query["strict"];
 
         }
 
-        usort($results,function($a,$b){
-            return $b["score"] <=> $a["score"];
-        });
+       usort($results,function($a,$b){
 
+    $rank=[
+
+        "excellent"=>5,
+
+        "high"=>4,
+
+        "medium"=>3,
+
+        "low"=>2,
+
+        "none"=>1
+
+    ];
+
+    if(
+
+        $rank[$a["confidence"]]
+
+        ==
+
+        $rank[$b["confidence"]]
+
+    ){
+
+        return $b["score"] <=> $a["score"];
+
+    }
+
+    return
+
+        $rank[$b["confidence"]]
+
+        <=>
+
+        $rank[$a["confidence"]];
+
+});
         $results = array_slice($results,0,5);
 
         foreach($results as &$row){
@@ -107,9 +142,12 @@ TextHelper::firstImage(
                     $score += 80; $matched = true;
                 }
 
-                if(stripos($row["keywords"],$word)!==false){
-                    $score += 70; $matched = true;
-                }
+               if(
+    isset($row["keywords"]) &&
+    stripos($row["keywords"],$word)!==false
+){
+    $score += 5;
+}
 
                 if(isset($row["summary"]) && stripos($row["summary"],$word)!==false){
                     $score += 50; $matched = true;
@@ -167,7 +205,15 @@ if($score>=150){
 
     $row["score"] = $score;
     $row["type"] = $table;
+$row["confidence"]=Confidence::evaluate(
 
+    $score,
+
+    $matchedWords,
+
+    count($words)
+
+);
     $results[] = $row;
 
 }

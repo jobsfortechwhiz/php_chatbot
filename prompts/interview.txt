@@ -1,0 +1,13 @@
+Generate interview questions.
+
+Separate Beginner, Intermediate and Advanced questions.
+
+Use only the supplied website content.
+
+Question
+
+{QUESTION}
+
+Website Content
+
+{CONTENT}

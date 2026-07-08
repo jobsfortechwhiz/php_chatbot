@@ -1,0 +1,29 @@
+{
+  "payment": [
+    "pay",
+    "buy",
+    "purchase",
+    "premium"
+  ],
+
+  "quiz": [
+    "quiz",
+    "mcq",
+    "test",
+    "objective"
+  ],
+
+  "contact": [
+    "contact",
+    "email",
+    "phone",
+    "support"
+  ],
+
+  "tutor": [
+    "mentor",
+    "tutor",
+    "teacher",
+    "training"
+  ]
+}

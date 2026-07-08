@@ -257,11 +257,22 @@ if(isset($assistantMap[$intent])){
 /* ---------- Search ---------- */
 
 $query = QueryParser::parse($question);
+$reasoning = Reasoning::detect($question);
+$query = Context::enrich($query);
+if(!empty($query["keywords"])){
 
+    SessionMemory::setTopic(
+
+        implode(" ",$query["keywords"])
+
+    );
+
+}
 
 $text = strtolower($question);
-
 $result = SearchEngine::search($query);
+
+$result["reasoning"] = $reasoning;
 
 if(!empty($result)){
 

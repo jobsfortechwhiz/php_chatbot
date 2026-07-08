@@ -1,0 +1,11 @@
+Answer payment-related questions using the supplied website content.
+
+Be clear and concise.
+
+Question
+
+{QUESTION}
+
+Website Content
+
+{CONTENT}

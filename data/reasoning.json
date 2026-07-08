@@ -1,0 +1,86 @@
+{
+  "EXPLAIN": [
+    "what is",
+    "what are",
+    "explain",
+    "describe",
+    "meaning",
+    "define"
+  ],
+
+  "COMPARE": [
+    "compare",
+    "difference",
+    "vs",
+    "versus",
+    "better than"
+  ],
+
+  "SUMMARY": [
+    "summary",
+    "summarize",
+    "brief",
+    "overview"
+  ],
+
+  "ROADMAP": [
+    "roadmap",
+    "career path",
+    "learning path",
+    "step by step"
+  ],
+
+  "INTERVIEW": [
+    "interview",
+    "questions",
+    "interview questions",
+    "viva"
+  ],
+
+  "QUIZ": [
+    "quiz",
+    "mcq",
+    "mcqs",
+    "objective",
+    "test"
+  ],
+
+  "DOWNLOAD": [
+    "download",
+    "pdf",
+    "ebook",
+    "notes"
+  ],
+
+  "PAYMENT": [
+    "pay",
+    "payment",
+    "buy",
+    "purchase",
+    "price",
+    "premium"
+  ],
+
+  "CONTACT": [
+    "contact",
+    "support",
+    "email",
+    "phone"
+  ],
+
+  "PROJECT": [
+    "project",
+    "projects",
+    "source code",
+    "application",
+    "apk"
+  ],
+
+  "TUTOR": [
+    "mentor",
+    "trainer",
+    "teacher",
+    "tutor",
+    "coaching"
+  ]
+}

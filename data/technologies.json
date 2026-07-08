@@ -1,0 +1,45 @@
+{
+  "java": [
+    "java",
+    "jdk",
+    "jvm",
+    "core java"
+  ],
+
+  "spring": [
+    "spring",
+    "spring boot",
+    "spring mvc",
+    "spring framework"
+  ],
+
+  "php": [
+    "php",
+    "laravel",
+    "codeigniter"
+  ],
+
+  "android": [
+    "android",
+    "kotlin",
+    "jetpack",
+    "compose"
+  ],
+
+  "devops": [
+    "docker",
+    "kubernetes",
+    "terraform",
+    "jenkins",
+    "ansible",
+    "gitops",
+    "devops"
+  ],
+
+  "cloud": [
+    "aws",
+    "azure",
+    "gcp",
+    "cloud"
+  ]
+}

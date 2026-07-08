@@ -1,0 +1,87 @@
+{
+  "payment": [
+    "pay",
+    "payment",
+    "buy",
+    "purchase",
+    "premium",
+    "price",
+    "pricing",
+    "cost",
+    "fees"
+  ],
+
+  "quiz": [
+    "quiz",
+    "quizzes",
+    "mcq",
+    "mcqs",
+    "objective",
+    "test",
+    "practice",
+    "assessment"
+  ],
+
+  "notes": [
+    "notes",
+    "pdf",
+    "ebook",
+    "guide",
+    "study material",
+    "document"
+  ],
+
+  "project": [
+    "project",
+    "projects",
+    "application",
+    "app",
+    "source code",
+    "github"
+  ],
+
+  "resume": [
+    "resume",
+    "cv"
+  ],
+
+  "interview": [
+    "interview",
+    "questions",
+    "technical",
+    "hr",
+    "screening",
+    "viva"
+  ],
+    
+    
+  "java": [
+    "java",
+    "jdk",
+    "jvm",
+    "core java"
+  ],
+
+  "spring": [
+    "spring",
+    "spring boot",
+    "spring mvc"
+  ],
+
+  "devops": [
+    "devops",
+    "docker",
+    "kubernetes",
+    "terraform",
+    "jenkins",
+    "ansible",
+    "gitops"
+  ],
+
+  "cloud": [
+    "aws",
+    "azure",
+    "gcp",
+    "cloud"
+  ]
+}

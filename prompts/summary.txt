@@ -1,0 +1,15 @@
+Summarize the supplied website content.
+
+Keep the answer concise.
+
+Use bullet points.
+
+Do not invent information.
+
+Question
+
+{QUESTION}
+
+Website Content
+
+{CONTENT}

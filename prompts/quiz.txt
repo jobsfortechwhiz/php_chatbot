@@ -1,0 +1,15 @@
+Generate 10 MCQs.
+
+Each question should have four options.
+
+Mention the correct answer.
+
+Use only the supplied website content.
+
+Question
+
+{QUESTION}
+
+Website Content
+
+{CONTENT}

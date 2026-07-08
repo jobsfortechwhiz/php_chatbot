@@ -1,0 +1,13 @@
+Generate a learning roadmap.
+
+Arrange topics from beginner to advanced.
+
+Use only the supplied website content.
+
+Question
+
+{QUESTION}
+
+Website Content
+
+{CONTENT}

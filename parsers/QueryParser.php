@@ -95,6 +95,7 @@ class QueryParser{
 
         );
 
+        $keywords = Fuzzy::correct($keywords);
         $keywords = array_values(
 
             array_filter(
