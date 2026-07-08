@@ -3,9 +3,14 @@
 define("BASE_PATH", dirname(__DIR__));
 require_once __DIR__ . "/database.php";
 require_once BASE_PATH."/core/DataLoader.php";
-//require_once BASE_PATH."/core/config.php";
-//require_once BASE_PATH."/core/constants.php";
+require_once BASE_PATH."/ai/RagEngine.php";
+require_once BASE_PATH."/core/config.php";
+require_once BASE_PATH."/ai/AIClient.php";
+require_once BASE_PATH."/ai/GrokClient.php";
+require_once BASE_PATH."/core/constants.php";
+//require_once BASE_PATH."/ai/ContextOptimizer.php";
 require_once BASE_PATH."/engine/confidence.php";
+require_once BASE_PATH."/ai/PromptBuilder.php";
 require_once BASE_PATH."/engine/logger.php";
 require_once BASE_PATH."/engine/cards.php";
 require_once BASE_PATH."/engine/responsebuilder.php";
